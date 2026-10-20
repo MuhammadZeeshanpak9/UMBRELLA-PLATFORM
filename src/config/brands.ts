@@ -52,7 +52,7 @@ export const BRANDS: Brand[] = [
     description: "#1 SPIRITUALITY & SCIENCE EXPERIENCE CENTER IN THE YOUNIVERSE.",
     ctaText: "EXPLORE",
     universeCategory: "MIND",
-    url: "https://elev8mentalversity.org",
+    url: "https://www.elev8mentalvasity.org/",
     image: "/images/elev8-mentalversity.jpg",
     priority: 2, // M2
   },
@@ -124,7 +124,7 @@ export const BRANDS: Brand[] = [
     description: "YOUBOTICS. EXPANDING THE POSSIBILITIES OF HUMAN AND TECHNOLOGY INTEGRATION.",
     ctaText: "SHOP TO ELEV8",
     universeCategory: "BODY",
-    url: "https://youinrobotics.org",
+    url: "https://www.yourobotics.org/",
     image: "/images/robotics.jpg",
     priority: 5, // B5
   },
@@ -224,7 +224,7 @@ export const BRANDS: Brand[] = [
     description: "GRATITUDE TO THE HUMAN EXPERIENCE.\n#1 BODY WELLNESS BRAND IN THE YOUNIVERSE.",
     ctaText: "SHOP TO ELEV8",
     universeCategory: "BODY",
-    url: "https://thankubody.org",
+    url: "https://www.thankyoubodywellness.com/",
     image: "/images/thank-u-body.jpg",
     priority: 15, // B15
   },
