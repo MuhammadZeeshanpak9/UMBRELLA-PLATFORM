@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import GalaxyBackground from "@/components/layout/GalaxyBackground";
 import DynamicTranslationProvider from "@/components/providers/DynamicTranslationProvider";
 import { BRANDS } from "@/config/brands";
+import { SITE_URL, SITE_NAME, SEARCH_COPY } from "@/config/seo";
 import { routing, CORE_LOCALES, type CoreLocale } from "@/i18n/routing";
 
 const outfit = Outfit({
@@ -23,12 +24,6 @@ const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://www.elev8incorporation.org";
-const SITE_NAME = "ELEV8 Corporation";
-const SITE_TITLE = "ELEV8 Corporation | Youniverse Hub — Mind, Body & Soul Elevation";
-const SITE_DESCRIPTION =
-  "ELEV8 Corporation — #1 mental wellness & spiritual elevation hub. 21 Mind, Body & Soul brands covering therapy, consciousness, godly living, crypto, fashion & music. Elevate Y.O.U.";
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -39,45 +34,45 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const copy = SEARCH_COPY[locale as CoreLocale] ?? SEARCH_COPY.en;
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: SITE_TITLE,
+      default: copy.title,
       template: `%s | ${SITE_NAME}`,
     },
-    description: SITE_DESCRIPTION,
+    description: copy.description,
     keywords: [
-      "ELEV8 Corporation", "ELEV8 Youniverse", "Mind Body Soul", "spiritual wellness",
+      "ELEV8 Incorporation", "ELEV8 Youniverse", "Mind Body Soul", "spiritual wellness",
       "self development", "consciousness elevation", "elev8incorporation", "elev8all",
       "premium lifestyle", "godly living",
     ],
-    authors: [{ name: "ELEV8 Corporation", url: SITE_URL }],
-    creator: "ELEV8 Corporation",
-    publisher: "ELEV8 Corporation",
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
     alternates: {
       canonical: `${SITE_URL}/${locale}`,
-      languages: Object.fromEntries(
-        routing.locales.map((l) => [l, `${SITE_URL}/${l}`])
-      ),
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, `${SITE_URL}/${l}`])),
+        "x-default": `${SITE_URL}/en`,
+      },
     },
     category: "Health & Wellness",
     openGraph: {
       type: "website",
       url: `${SITE_URL}/${locale}`,
       siteName: SITE_NAME,
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
+      title: copy.title,
+      description: copy.description,
       locale: locale.replace("-", "_"),
-      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: "ELEV8 Corporation — Youniverse Hub" }],
+      images: [{ url: `${SITE_URL}/og-image.png`, width: 1200, height: 630, alt: "ELEV8 Incorporation — Youniverse Hub" }],
     },
     twitter: {
       card: "summary_large_image",
-      title: SITE_TITLE,
-      description: SITE_DESCRIPTION,
+      title: copy.title,
+      description: copy.description,
       images: [`${SITE_URL}/og-image.png`],
-      site: "@elev8corporation",
-      creator: "@elev8corporation",
     },
     robots: {
       index: true,
@@ -100,17 +95,19 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "ELEV8 Corporation",
+      name: SITE_NAME,
+      alternateName: "ELEV8 Corporation",
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/og-image.png`, width: 1200, height: 630 },
-      description: "ELEV8 Corporation is the #1 mental wellness & spiritual elevation hub — 21 Mind, Body & Soul brands designed to elevate every dimension of life.",
-      contactPoint: { "@type": "ContactPoint", contactType: "general enquiries", url: `${SITE_URL}/#contact` },
+      description: SEARCH_COPY.en.description,
+      sameAs: ["https://www.instagram.com/elev8incglobal/", "https://www.tiktok.com/@elev8.incorporation"],
+      contactPoint: { "@type": "ContactPoint", contactType: "general enquiries", url: `${SITE_URL}/en#contact` },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "ELEV8 Corporation Youniverse Hub",
+      name: "ELEV8 Incorporation Youniverse Hub",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
     {
