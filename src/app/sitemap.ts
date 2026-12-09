@@ -1,39 +1,19 @@
 import type { MetadataRoute } from "next";
+import { CORE_LOCALES } from "@/i18n/routing";
 
 const SITE_URL = "https://www.elev8incorporation.org";
-const LAST_MODIFIED = new Date("2026-04-24");
+// Update only when the indexed content or metadata changes.
+const LAST_MODIFIED = new Date("2026-12-09");
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE_URL,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE_URL}/?filter=CREATIONS`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE_URL}/?filter=SOUL`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/?filter=MIND`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/?filter=BODY`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+  const languages = {
+    ...Object.fromEntries(CORE_LOCALES.map((locale) => [locale, `${SITE_URL}/${locale}`])),
+    "x-default": `${SITE_URL}/en`,
+  };
+
+  return CORE_LOCALES.map((locale) => ({
+    url: `${SITE_URL}/${locale}`,
+    lastModified: LAST_MODIFIED,
+    alternates: { languages },
+  }));
 }

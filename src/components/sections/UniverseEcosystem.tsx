@@ -4,7 +4,6 @@ import React from "react";
 
 import { useState, useEffect, useRef } from "react";
 import { useT } from "@/hooks/useT";
-import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { BRANDS, Brand, UniverseCategory } from "@/config/brands";
 import { ArrowUpRight } from "lucide-react";
@@ -146,6 +145,7 @@ const EcosystemCard = React.memo(function EcosystemCard({ brand, index = 999, ac
 
       <motion.a 
         href={brand.url}
+        aria-label={`${brand.name} — ${brand.ctaText}`}
         target="_blank"
         rel="noreferrer"
         onMouseMove={onMouseMove}
@@ -174,9 +174,9 @@ const EcosystemCard = React.memo(function EcosystemCard({ brand, index = 999, ac
               </div>
             </div>
             
-            <h4 className="text-xl font-light tracking-wide text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#9f81b9] transition-all duration-300 pr-4 mb-4 uppercase">
+            <h3 className="text-xl font-light tracking-wide text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#9f81b9] transition-all duration-300 pr-4 mb-4 uppercase">
               <ReplaceElev8 text={brand.name} iconClassName="w-[0.55em] h-[0.85em] mx-[0.1em]" />
-            </h4>
+            </h3>
             
             <p className="text-sm font-light text-gray-400 mb-8 leading-relaxed line-clamp-3 group-hover:text-gray-300 transition-colors duration-500 text-left w-full block whitespace-pre-line">
               <ReplaceElev8 text={brand.description} iconClassName="w-[0.55em] h-[0.85em] mx-[0.1em] opacity-80" />
@@ -196,17 +196,21 @@ const EcosystemCard = React.memo(function EcosystemCard({ brand, index = 999, ac
 });
 
 export default function UniverseEcosystem() {
-  const searchParams = useSearchParams();
   const [activeFilter, setActiveFilter] = useState<FilterType>("CREATIONS");
   const tFilter = useT("filter");
 
   useEffect(() => {
-    const filterParam = searchParams.get("filter")?.toUpperCase();
-    if (filterParam && ["SOUL", "MIND", "BODY", "CREATIONS"].includes(filterParam)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveFilter(filterParam as FilterType);
+    function syncFilterFromUrl() {
+      const value = new URLSearchParams(window.location.search).get("filter")?.toUpperCase();
+      const nextFilter = value && ["SOUL", "MIND", "BODY", "CREATIONS"].includes(value)
+        ? value as FilterType
+        : "CREATIONS";
+      setActiveFilter(nextFilter);
     }
-  }, [searchParams]);
+    syncFilterFromUrl();
+    window.addEventListener("popstate", syncFilterFromUrl);
+    return () => window.removeEventListener("popstate", syncFilterFromUrl);
+  }, []);
 
   const filters: FilterType[] = ["CREATIONS", "SOUL", "MIND", "BODY"];
   const filterLabels: Record<FilterType, string> = {
