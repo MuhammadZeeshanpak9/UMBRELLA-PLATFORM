@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { useParams } from "next/navigation";
 import { BRANDS } from "@/config/brands";
 import { Elev8LogoText } from "@/components/ui/InfinityLogo";
 import { useT } from "@/hooks/useT";
 
 export default function Footer() {
-  const locale = useLocale();
+  const { locale } = useParams<{ locale: string }>();
   const t = useT("footer");
   return (
     <footer className="relative z-10 bg-[#030008]/20 backdrop-blur-xl border-t border-white/5 py-24 mt-20">
