@@ -1,12 +1,10 @@
 "use client";
 
-
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import { BRANDS } from "@/config/brands";
 import { Elev8LogoText } from "@/components/ui/InfinityLogo";
 import { useT } from "@/hooks/useT";
-
 
 export default function Footer() {
   const locale = useLocale();
@@ -26,7 +24,6 @@ export default function Footer() {
           </p>
         </div>
 
-
         <div className="flex flex-col sm:flex-row gap-16 md:w-2/3 md:justify-end">
           <div>
             <h4 className="text-xs font-semibold tracking-[0.2em] uppercase mb-8 text-[var(--foreground)]">{t("mindCreations")}</h4>
@@ -39,3 +36,58 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase mb-8 text-[var(--foreground)]">{t("communicate")}</h4>
+            <ul className="space-y-6">
+              <li>
+                <a href="?filter=CREATIONS#ecosystem" className="group flex items-center text-sm text-gray-500 hover:text-[var(--primary)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--primary)] inline-block mr-0 group-hover:mr-3"></span>
+                  <Elev8LogoText textClassName="uppercase" iconClassName="w-[0.55em] h-[0.85em] mx-[0.1em] opacity-80" /> <span className="ml-1">ALL</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://youtube.com/@theworldsgreatestwater111?si=Y8Uz6sBWkmKln2cI" target="_blank" rel="noreferrer" className="group flex items-center text-sm text-gray-500 hover:text-[var(--primary)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--primary)] inline-block mr-0 group-hover:mr-3"></span>
+                  YOUTUBE
+                </a>
+              </li>
+              <li>
+                <a href="https://www.tiktok.com/@theworldsgreatestwater?_r=1&_t=ZP-95MUNoMMi11" target="_blank" rel="noreferrer" className="group flex items-center text-sm text-gray-500 hover:text-[var(--primary)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--primary)] inline-block mr-0 group-hover:mr-3"></span>
+                  TIKTOK
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/theworldsgreatestwater?igsh=MWY5NnptdW5uM3NzZQ==" target="_blank" rel="noreferrer" className="group flex items-center text-sm text-gray-500 hover:text-[var(--primary)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--primary)] inline-block mr-0 group-hover:mr-3"></span>
+                  INSTAGRAM
+                </a>
+              </li>
+              <li>
+                <a href="#" className="group flex items-center text-sm text-gray-500 hover:text-[var(--primary)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--primary)] inline-block mr-0 group-hover:mr-3"></span>
+                  TWITTER
+                </a>
+              </li>
+              <li>
+                <a href="#contact" className="group flex items-center text-sm text-gray-500 hover:text-[var(--foreground)] transition-all duration-300">
+                  <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--foreground)] inline-block mr-0 group-hover:mr-3"></span>
+                  {t("sayHello")}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div className="container mx-auto px-6 md:px-12 mt-20 pt-10 border-t border-black/5 flex flex-col md:flex-row items-center justify-between gap-6">
+        <p className="text-xs tracking-wider text-gray-400 uppercase">© {new Date().getFullYear()} <Elev8LogoText textClassName="uppercase" iconClassName="w-[0.55em] h-[0.85em] mx-[0.1em] opacity-80" /> INCORPORATION. {t("rights")}.</p>
+        <div className="flex gap-8 text-xs tracking-wider text-gray-400 uppercase">
+          <a href="#" className="hover:text-[var(--foreground)] transition-colors duration-300">{t("privacyPolicy")}</a>
+          <a href="#" className="hover:text-[var(--foreground)] transition-colors duration-300">{t("termsOfService")}</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
