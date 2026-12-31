@@ -71,7 +71,15 @@ export default function Footer() {
                   TWITTER
                 </a>
               </li>
-              <li>
+                            {locale === "en" && (
+                <li>
+                  <a href="https://damilare-sherubawon-profile.elev8enterprisesinc.chatgpt.site/press" className="group flex items-center text-sm text-gray-500 hover:text-[var(--foreground)] transition-all duration-300">
+                    <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--foreground)] inline-block mr-0 group-hover:mr-3"></span>
+                    Damilare Sherubawon Media Kit
+                  </a>
+                </li>
+              )}
+<li>
                 <a href="#contact" className="group flex items-center text-sm text-gray-500 hover:text-[var(--foreground)] transition-all duration-300">
                   <span className="w-0 opacity-0 group-hover:w-3 group-hover:opacity-100 transition-all duration-300 h-[1px] bg-[var(--foreground)] inline-block mr-0 group-hover:mr-3"></span>
                   {t("sayHello")}
